@@ -1,5 +1,5 @@
 import { Form, Input, Modal, notification } from "antd";
-import React, { useState } from "react";
+import React from "react";
 
 type ModalFormProps = {
     title: string;
@@ -19,11 +19,8 @@ interface SchoolValues {
 
 export const SchoolsCreate: React.FC<ModalFormProps> = ({ title, open, okText, cancelText, setOpen }) => {
     const [form] = Form.useForm();
-    const [formValues, setFormValues] = useState<SchoolValues>();
-
     const onCreate = (values: SchoolValues) => {
         console.log('Received values of form: ', values);
-        setFormValues(values);
         setOpen(false);
         notification.open({
             type: 'success',

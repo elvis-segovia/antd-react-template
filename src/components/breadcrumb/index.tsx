@@ -1,9 +1,11 @@
 import { Breadcrumb } from 'antd';
 import React, { useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { menuItems } from '../../constants';
 
 export const MainBreadcrumb: React.FC = () => {
+    const location = useLocation();
+
     const getBreadcrumb = (item: any) => {
         if (item.children) {
             return [
@@ -32,17 +34,15 @@ export const MainBreadcrumb: React.FC = () => {
         });
     }, [breadcrumbs, currentSegment]);
 
+    const items = filteredBreadcrumbs.map((item: any) => {
+        const isLast = item.path === filteredBreadcrumbs[filteredBreadcrumbs.length - 1].path;
+        return {
+            key: item.path,
+            title: isLast ? item.title : <Link to={item.path || '/'}>{item.title}</Link>,
+        };
+    });
+
     return (
-        <Breadcrumb style={{ margin: '16px 0' }}>
-            {filteredBreadcrumbs.map((item: any, index: any) => {
-                const isLast = item.path === filteredBreadcrumbs[filteredBreadcrumbs.length - 1].path;
-                return (
-                    isLast ? <Breadcrumb.Item key={index}>{item.title}</Breadcrumb.Item> :
-                        <Breadcrumb.Item key={index}>
-                            <Link to={item.path || '/'}>{item.title}</Link>
-                        </Breadcrumb.Item>
-                );
-            })}
-        </Breadcrumb>
+        <Breadcrumb style={{ margin: '16px 0' }} items={items} />
     );
 };
