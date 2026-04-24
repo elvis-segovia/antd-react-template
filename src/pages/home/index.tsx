@@ -26,7 +26,7 @@ export const Home: React.FC = () => {
     return (
         <MainBlock>
             <div style={{ textAlign: 'center', padding: '24px 0' }}>
-                <Title level={2}>Welcome to OctoBun Admin</Title>
+                <Title level={2}>Welcome to AntDash Admin</Title>
                 <Paragraph type="secondary" style={{ fontSize: 16, maxWidth: 600, margin: '0 auto' }}>
                     A modern admin template built with React, TypeScript, and Ant Design.
                     Explore the features below to get started.

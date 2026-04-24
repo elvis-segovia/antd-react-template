@@ -91,7 +91,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({ menuItems }) => {
             >
                 <div className="logo-container" style={{ borderBottom: `1px solid ${siderColors.logoBorderColor}` }}>
                     <div className="logo-content">
-                        <img src="https://gw.alipayobjects.com/zos/rmsportal/KDpgvguMpGfqaHPjicRK.svg" alt="AndDash" style={{ width: 46, height: 43, borderRadius: 6 }} />
+                        <img src="https://gw.alipayobjects.com/zos/rmsportal/KDpgvguMpGfqaHPjicRK.svg" alt="antdash" style={{ width: 46, height: 43, borderRadius: 6 }} />
                         {!collapsed && <span className="logo-text" style={{ color: siderColors.logoColor }}>{APP_NAME}</span>}
                     </div>
                 </div>

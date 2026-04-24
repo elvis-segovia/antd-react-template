@@ -23,7 +23,7 @@ export const Settings: React.FC = () => {
                 <Col xs={24} lg={16}>
                     <Card title="General Settings" style={{ marginBottom: 24 }}>
                         <Form layout="vertical" onFinish={onFinish} initialValues={{
-                            appName: 'OctoBun Admin',
+                            appName: 'AntDash Admin',
                             language: 'en',
                             timezone: 'UTC-8',
                         }}>
