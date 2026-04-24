@@ -1,30 +1,104 @@
-# React + TypeScript + Vite
+# OctoBun Admin — Ant Design + React Template
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, production-ready admin dashboard template built with **React 19**, **TypeScript**, **Ant Design 6**, and **Vite**. Ships with Material Design-inspired theming, light/dark mode, dynamic routing, and a curated set of example pages to get you shipping fast.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React 19 + TypeScript** — latest React with full type safety
+- **Ant Design 6** — rich component library, configured with a custom Material Design color palette
+- **Light & Dark themes** — persistent theme toggle with Indigo-based light mode and a dark navy sider
+- **Vite** — instant HMR and fast production builds
+- **React Router v7** — dynamic routes generated from a single menu config
+- **Dynamic breadcrumbs** — auto-generated from the current route
+- **Ready-made pages** — Dashboard, Login, Profile, Settings, Forms (standard + modal), CRUD examples (Students, Teachers, Movies), error & blank pages
+- **ESLint 9** — flat config with type-aware rules
 
-## Expanding the ESLint configuration
+## Quick start
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+```bash
+# Install dependencies
+npm install
 
-- Configure the top-level `parserOptions` property like this:
+# Start the dev server
+npm run dev
 
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
+# Build for production
+npm run build
+
+# Preview the production build
+npm run preview
+
+# Lint
+npm run lint
+```
+
+The dev server runs on `http://localhost:5173` by default.
+
+## Project structure
+
+```
+src/
+├── assets/           # Static assets (SVGs, images)
+├── components/       # Shared components (MainMenu, MainBlock, etc.)
+├── context/          # React contexts (ThemeContext)
+├── pages/            # Route pages
+│   ├── dashboard/    # Analytics dashboard with stats, tables, timeline
+│   ├── forms/        # Form examples (inline + modal)
+│   ├── home/         # Landing page with feature cards
+│   ├── login/        # Login form
+│   ├── movies/       # CRUD example
+│   ├── students/     # List example
+│   ├── teachers/     # List example
+│   ├── profile/      # User profile page
+│   ├── settings/     # App settings + theme toggle
+│   └── error/        # 404 / error pages
+├── App.tsx           # ConfigProvider + theme tokens
+├── constants.tsx     # Menu config (drives routes & navigation)
+└── main.tsx          # Entry point
+```
+
+## Adding a new page
+
+1. Create the page component under `src/pages/your-page/`.
+2. Register it in `src/constants.tsx` by adding an entry to `menuItems`:
+
+```tsx
+{
+    key: '/your-page',
+    icon: <SomeIcon />,
+    label: 'Your Page',
+    to: '/your-page',
+    component: <YourPage />,
 }
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+Routes and sidebar navigation are generated automatically from this config.
+
+## Theming
+
+Theme tokens are defined in `src/App.tsx` (`lightTheme` / `darkTheme`). The sider has its own Material Design palette in `src/components/menu/index.tsx` (`siderThemes`). Both themes use Indigo as the primary color, with full light/dark algorithm support via Ant Design's `ConfigProvider`.
+
+To customize colors, edit the `token` object in either theme:
+
+```tsx
+token: {
+    colorPrimary: '#3F51B5',   // Indigo 500
+    colorSuccess: '#43A047',   // Green 600
+    // ...
+}
+```
+
+## Tech stack
+
+| Package | Version |
+|---|---|
+| react | ^19.2 |
+| antd | ^6.3 |
+| react-router-dom | ^7.13 |
+| vite | ^8.0 |
+| typescript | ^6.0 |
+| eslint | ^9.39 |
+
+## License
+
+MIT
