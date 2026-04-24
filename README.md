@@ -1,4 +1,4 @@
-# OctoBun Admin — Ant Design + React Template
+# AntDash Admin — Ant Design + React Template
 
 A modern, production-ready admin dashboard template built with **React 19**, **TypeScript**, **Ant Design 6**, and **Vite**. Ships with Material Design-inspired theming, light/dark mode, dynamic routing, and a curated set of example pages to get you shipping fast.
 

@@ -42,7 +42,7 @@ const LoginForm: React.FC = () => {
                                 level={4}
                                 style={{ marginTop: `${token.padding}px`, marginBottom: `${token.padding}px` }}
                             >
-                                Caronte Admin
+                                Admin Template
                             </Title>
                             <div style={{ marginBottom: `${token.padding}px` }}>
                                 <Text type="secondary">Login to your account</Text>
